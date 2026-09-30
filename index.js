@@ -129,17 +129,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // ==========================================================================
-    // MOUSE GLOW BACKGROUND EFFECT
-    // ==========================================================================
-    const mouseGlow = document.getElementById('mouse-glow');
-    
-    window.addEventListener('mousemove', (e) => {
-        mouseGlow.style.left = `${e.clientX}px`;
-        mouseGlow.style.top = `${e.clientY}px`;
-    });
-
-
-    // ==========================================================================
     // INTERACTIVE PARTICLE CANVAS BACKGROUND
     // ==========================================================================
     const canvas = document.getElementById('particles-canvas');
