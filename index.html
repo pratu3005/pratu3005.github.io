@@ -6,7 +6,7 @@
     
     <!-- Primary SEO Meta Tags -->
     <title>Pratiksha Ghosh | IT Executive, Full Stack Developer & AI Enthusiast</title>
-    <meta name="description" content="Portfolio of Pratiksha Ghosh — IT Executive at Mindstix Foundation Trust, Full Stack Developer, PG student, and AI enthusiast from the University of Mumbai.">
+    <meta name="description" content="Portfolio of Pratiksha Ghosh, IT Executive at Mindstix Foundation Trust, Full Stack Developer, PG student, and AI enthusiast from the University of Mumbai.">
     <meta name="keywords" content="Pratiksha Ghosh, IT Executive, Full Stack Developer, AI Enthusiast, Software Development, Software Testing, Project Management, Spring Boot, React, PG in IT, University of Mumbai, Mindstix Foundation Trust">
     <meta name="author" content="Pratiksha Ghosh">
 
@@ -21,9 +21,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Lucide Icons CDN -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script defer src="https://unpkg.com/lucide@latest"></script>
 
-    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script defer src="assets/js/main.js"></script>
 </head>
 <body>
 
@@ -53,16 +54,16 @@
     <!-- Sticky Transparent Navbar -->
     <header class="header">
         <div class="nav-container">
-            <a href="#" class="logo">
+            <a href="#hero" class="logo">
                 <span class="logo-symbol">&lt;</span>
                 <span class="logo-text">PG</span>
                 <span class="logo-symbol">/&gt;</span>
             </a>
             
-            <nav class="navbar">
+            <nav class="navbar" id="primary-navigation">
                 <a href="#about" class="nav-link active">About</a>
                 <a href="#values" class="nav-link">Values</a>
-                <a href="#journey" class="nav-link">Journey</a>
+                <a href="#about" class="nav-link">Journey</a>
                 <a href="#academic" class="nav-link">Education</a>
                 <a href="#skills" class="nav-link">Skills</a>
                 <a href="#projects" class="nav-link">Projects</a>
@@ -75,7 +76,7 @@
                     <i data-lucide="moon" class="theme-icon-dark"></i>
                     <i data-lucide="sun" class="theme-icon-light"></i>
                 </button>
-                <button class="mobile-nav-toggle" aria-label="Toggle Menu">
+                <button class="mobile-nav-toggle" type="button" aria-label="Toggle menu" aria-controls="primary-navigation" aria-expanded="false">
                     <span class="bar"></span>
                     <span class="bar"></span>
                     <span class="bar"></span>
@@ -559,14 +560,14 @@
                         <div class="personality-icon"><i data-lucide="flame"></i></div>
                         <div>
                             <h4>Confidence is the Key</h4>
-                            <p>I carry quiet, grounded confidence into every project, team interaction, and challenge I take on &mdash; believing in growth through action.</p>
+                            <p>I carry quiet, grounded confidence into every project, team interaction, and challenge I take on, believing in growth through action.</p>
                         </div>
                     </div>
                     <div class="personality-card card-glass">
                         <div class="personality-icon"><i data-lucide="cpu"></i></div>
                         <div>
                             <h4>AI-Augmented Developer</h4>
-                            <p>Combining technical skill with AI tools to work smarter &mdash; from rapid prototyping to understanding complex systems and producing better output.</p>
+                            <p>Combining technical skill with AI tools to work smarter, from rapid prototyping to understanding complex systems and producing better output.</p>
                         </div>
                     </div>
                 </div>
@@ -591,18 +592,10 @@
                     <div class="project-img-placeholder">
                         <div class="project-img-overlay"></div>
                         <i data-lucide="brain-circuit" class="project-placeholder-icon"></i>
-                        <span class="project-tag">Full Stack</span>
                     </div>
                     <div class="project-body">
-                        <h3>Manas &mdash; Mental Health Tracker</h3>
-                        <p>An interactive mental health tracking system with structured self-assessments, AI-powered insights, live backend, and dashboard analytics. Migrated from LocalStorage to full MySQL.</p>
-                        <div class="project-tech">
-                            <span>React</span><span>Spring Boot</span><span>MySQL</span><span>REST APIs</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/pratu3005" target="_blank" class="project-link"><i data-lucide="github"></i> Repository</a>
-                            <a href="#" class="project-link"><i data-lucide="external-link"></i> Live Demo</a>
-                        </div>
+                        <h3>Manas: Mental Health Tracker</h3>
+                        <p>A mental wellness platform for guided self-assessments and personal progress tracking.</p>
                     </div>
                 </div>
 
@@ -611,18 +604,10 @@
                     <div class="project-img-placeholder">
                         <div class="project-img-overlay"></div>
                         <i data-lucide="book-marked" class="project-placeholder-icon"></i>
-                        <span class="project-tag">Backend</span>
                     </div>
                     <div class="project-body">
                         <h3>Smart Library Management System</h3>
-                        <p>A Java-powered system for real-time book availability, member issue logs, fine calculations, and database-normalised campus library operations with a clean UI layer.</p>
-                        <div class="project-tech">
-                            <span>Java</span><span>SQL</span><span>JDBC</span><span>RDBMS</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/pratu3005" target="_blank" class="project-link"><i data-lucide="github"></i> Repository</a>
-                            <a href="#" class="project-link"><i data-lucide="external-link"></i> Case Study</a>
-                        </div>
+                        <p>A campus library system for tracking books, member loans, and fines.</p>
                     </div>
                 </div>
 
@@ -631,37 +616,55 @@
                     <div class="project-img-placeholder">
                         <div class="project-img-overlay"></div>
                         <i data-lucide="calendar-check" class="project-placeholder-icon"></i>
-                        <span class="project-tag">Full Stack</span>
                     </div>
                     <div class="project-body">
                         <h3>Event Management System</h3>
-                        <p>A full-featured event platform supporting event creation, RSVP management, venue coordination, and attendee tracking &mdash; built with React, Next.js and a Spring Boot API.</p>
-                        <div class="project-tech">
-                            <span>React</span><span>Next.js</span><span>Spring Boot</span><span>MySQL</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/pratu3005" target="_blank" class="project-link"><i data-lucide="github"></i> Repository</a>
-                            <a href="#" class="project-link"><i data-lucide="external-link"></i> Live Demo</a>
-                        </div>
+                        <p>An event platform for creating events, managing RSVPs, and coordinating attendees.</p>
                     </div>
                 </div>
 
-                <!-- Project 4: In Progress -->
+                <a href="https://eduexpert.mindstixfoundation.org/" target="_blank" rel="noopener noreferrer" class="project-card card-glass reveal-up" aria-label="Visit EduExpert">
+                    <div class="project-img-placeholder">
+                        <div class="project-img-overlay"></div>
+                        <i data-lucide="graduation-cap" class="project-placeholder-icon"></i>
+                    </div>
+                    <div class="project-body">
+                        <h3>EduExpert</h3>
+                        <p>A platform focused on education and learning resources.</p>
+                    </div>
+                </a>
+
+                <a href="https://careerinsights.mindstixfoundation.org/" target="_blank" rel="noopener noreferrer" class="project-card card-glass reveal-up" aria-label="Visit CareerInsights">
+                    <div class="project-img-placeholder">
+                        <div class="project-img-overlay"></div>
+                        <i data-lucide="briefcase-business" class="project-placeholder-icon"></i>
+                    </div>
+                    <div class="project-body">
+                        <h3>CareerInsights</h3>
+                        <p>Career information to help users explore professional paths.</p>
+                    </div>
+                </a>
+
+                <a href="https://testme.mindstixfoundation.org/" target="_blank" rel="noopener noreferrer" class="project-card card-glass reveal-up" aria-label="Visit TestMe">
+                    <div class="project-img-placeholder">
+                        <div class="project-img-overlay"></div>
+                        <i data-lucide="clipboard-check" class="project-placeholder-icon"></i>
+                    </div>
+                    <div class="project-body">
+                        <h3>TestMe</h3>
+                        <p>An online platform for taking assessments and tests.</p>
+                    </div>
+                </a>
+
+                <!-- Project in progress stays last -->
                 <div class="project-card card-glass reveal-up project-card-wip" data-category="fullstack">
                     <div class="project-img-placeholder wip-bg">
                         <div class="project-img-overlay"></div>
                         <i data-lucide="construction" class="project-placeholder-icon"></i>
-                        <span class="project-tag wip-tag">In Progress</span>
                     </div>
                     <div class="project-body">
                         <h3>More Coming Soon &hellip;</h3>
-                        <p>Several exciting projects in active development &mdash; spanning AI integrations, React &amp; Next.js frontends, and cloud-native Spring Boot backends. Stay tuned!</p>
-                        <div class="project-tech">
-                            <span>React</span><span>Next.js</span><span>AI Tools</span><span>Spring Boot</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/pratu3005" target="_blank" class="project-link"><i data-lucide="github"></i> Follow My Progress</a>
-                        </div>
+                        <p>More projects are in progress. Check back soon for new work.</p>
                     </div>
                 </div>
 
@@ -730,7 +733,7 @@
                         <div class="empathy-glow"></div>
                         <h3>Building Empathy</h3>
                         <p>
-                            "Social work taught me that technology isn't just about building systems—it's about understanding human needs and creating accessible, helpful products. Coding is a form of service to improve society."
+                            "Social work taught me that technology isn't just about building systems; it's about understanding human needs and creating accessible, helpful products. Coding is a form of service to improve society."
                         </p>
                         
                         <div class="nss-metrics">
@@ -759,58 +762,24 @@
             <div class="section-header center">
                 <h2 class="section-title">GitHub Activity</h2>
                 <div class="section-underline"></div>
-                <p class="section-subtitle">A visualization of coding dedication, open source contributions, and continuous software commits.</p>
-            </div>
-
-            <!-- GitHub Stats Cards -->
-            <div class="github-stats-grid reveal-up">
-                <div class="github-stat-card card-glass">
-                    <img
-                        src="https://github-readme-stats.vercel.app/api?username=pratu3005&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1017&title_color=8b5cf6&icon_color=3b82f6&text_color=94a3b8"
-                        alt="Pratiksha Ghosh GitHub Stats"
-                        class="github-stat-img"
-                        loading="lazy"
-                    >
-                </div>
-                <div class="github-stat-card card-glass">
-                    <img
-                        src="https://github-readme-stats.vercel.app/api/top-langs/?username=pratu3005&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1017&title_color=8b5cf6&text_color=94a3b8"
-                        alt="Pratiksha Ghosh Top Languages"
-                        class="github-stat-img"
-                        loading="lazy"
-                    >
-                </div>
+                <p class="section-subtitle">View verified contribution activity on GitHub.</p>
             </div>
 
             <div class="github-heatmap-container card-glass reveal-up" style="margin-top:30px;">
                 <div class="heatmap-header">
                     <div class="heatmap-profile">
-                        <i data-lucide="github" class="github-icon"></i>
+                        <i data-lucide="code-2" class="github-icon"></i>
                         <div>
                             <h4>pratu3005</h4>
-                            <span>Contribution activity over the past year</span>
+                            <span>Live contribution activity</span>
                         </div>
                     </div>
-                    <a href="https://github.com/pratu3005" target="_blank" class="btn btn-outline btn-sm">
-                        <i data-lucide="github"></i>
-                        <span>View Profile</span>
+                    <a href="https://github.com/pratu3005" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                        <i data-lucide="code-2"></i>
+                        <span>View contributions</span>
                     </a>
                 </div>
-                
-                <!-- Contribution Heatmap Grid generated by JS -->
-                <div class="heatmap-scroll-area">
-                    <div id="heatmap-grid" class="heatmap-grid"></div>
-                </div>
-                
-                <div class="heatmap-legend">
-                    <span>Less</span>
-                    <span class="legend-box level-0"></span>
-                    <span class="legend-box level-1"></span>
-                    <span class="legend-box level-2"></span>
-                    <span class="legend-box level-3"></span>
-                    <span class="legend-box level-4"></span>
-                    <span>More</span>
-                </div>
+                <p class="section-subtitle">Contribution data is shown on GitHub to keep it accurate and up to date.</p>
             </div>
         </div>
     </section>
@@ -851,19 +820,19 @@
 
                         <!-- LinkedIn Card -->
                         <div class="contact-detail-card card-glass 3d-tilt">
-                            <i data-lucide="linkedin"></i>
+                            <i data-lucide="briefcase-business"></i>
                             <div>
                                 <h4>LinkedIn</h4>
-                                <a href="https://www.linkedin.com/in/pratiksha-ghosh" target="_blank">linkedin.com/in/pratiksha-ghosh</a>
+                                <a href="https://www.linkedin.com/in/pratiksha-ghosh" target="_blank" rel="noopener noreferrer">linkedin.com/in/pratiksha-ghosh</a>
                             </div>
                         </div>
 
                         <!-- GitHub Card -->
                         <div class="contact-detail-card card-glass 3d-tilt">
-                            <i data-lucide="github"></i>
+                            <i data-lucide="code-2"></i>
                             <div>
                                 <h4>GitHub</h4>
-                                <a href="https://github.com/pratu3005" target="_blank">github.com/pratu3005</a>
+                                <a href="https://github.com/pratu3005" target="_blank" rel="noopener noreferrer">github.com/pratu3005</a>
                             </div>
                         </div>
                     </div>
@@ -871,27 +840,27 @@
                 
                 <!-- Interactive Contact Form -->
                 <div class="contact-form-column card-glass reveal-right">
-                    <form id="contact-form" action="#" method="POST">
+                    <form id="contact-form" action="mailto:pra3tughosh@gmail.com" method="post" enctype="text/plain">
                         <div class="form-group">
-                            <input type="text" id="name" name="name" required placeholder=" ">
+                            <input type="text" id="name" name="name" autocomplete="name" maxlength="100" required placeholder=" ">
                             <label for="name">Your Name</label>
                             <span class="input-focus-line"></span>
                         </div>
                         
                         <div class="form-group">
-                            <input type="email" id="email" name="email" required placeholder=" ">
+                            <input type="email" id="email" name="email" autocomplete="email" maxlength="254" required placeholder=" ">
                             <label for="email">Your Email Address</label>
                             <span class="input-focus-line"></span>
                         </div>
                         
                         <div class="form-group">
-                            <input type="text" id="subject" name="subject" required placeholder=" ">
+                            <input type="text" id="subject" name="subject" maxlength="120" required placeholder=" ">
                             <label for="subject">Subject</label>
                             <span class="input-focus-line"></span>
                         </div>
 
                         <div class="form-group">
-                            <textarea id="message" name="message" required rows="5" placeholder=" "></textarea>
+                            <textarea id="message" name="message" maxlength="5000" required rows="5" placeholder=" "></textarea>
                             <label for="message">Your Message</label>
                             <span class="input-focus-line"></span>
                         </div>
@@ -903,13 +872,13 @@
                     </form>
                     
                     <!-- Contact Form Success Popup -->
-                    <div id="contact-success" class="contact-success-state">
+                    <div id="contact-success" class="contact-success-state" role="status" aria-live="polite">
                         <div class="success-icon-wrapper">
                             <i data-lucide="check" class="success-checkmark"></i>
                         </div>
-                        <h3>Message Sent Successfully!</h3>
-                        <p>Thank you for reaching out, Pratiksha will contact you shortly.</p>
-                        <button id="success-close-btn" class="btn btn-outline btn-sm">Close</button>
+                        <h3>Continue in your email app</h3>
+                        <p>Your email app should open with your message. Review it and select Send to complete delivery. If it does not open, email <a href="mailto:pra3tughosh@gmail.com">pra3tughosh@gmail.com</a>.</p>
+                        <button id="success-close-btn" type="button" class="btn btn-outline btn-sm">Return to message</button>
                     </div>
                 </div>
             </div>
@@ -925,39 +894,19 @@
     <footer class="footer">
         <div class="footer-container">
             <div class="footer-top">
-                <a href="#" class="footer-logo">
+                <a href="#hero" class="footer-logo">
                     <span class="logo-symbol">&lt;</span>
                     <span class="logo-text">PG</span>
                     <span class="logo-symbol">/&gt;</span>
                 </a>
                 <p class="footer-quote">"Confidence is the key. I believe in learning every day, connecting with people, and building things that matter."</p>
-                <div class="footer-socials">
-                    <a href="https://www.linkedin.com/in/pratiksha-ghosh" target="_blank" aria-label="LinkedIn" class="footer-social-link">
-                        <i data-lucide="linkedin"></i>
-                        <span>LinkedIn</span>
-                    </a>
-                    <a href="https://github.com/pratu3005" target="_blank" aria-label="GitHub" class="footer-social-link">
-                        <i data-lucide="github"></i>
-                        <span>GitHub</span>
-                    </a>
-                    <a href="mailto:pra3tughosh@gmail.com" aria-label="Email" class="footer-social-link">
-                        <i data-lucide="mail"></i>
-                        <span>Email</span>
-                    </a>
-                    <a href="tel:+919833016392" aria-label="Phone" class="footer-social-link">
-                        <i data-lucide="phone"></i>
-                        <span>Call</span>
-                    </a>
-                </div>
             </div>
             <div class="footer-bottom">
-                <p class="footer-copyright">&copy; 2026 Pratiksha Ghosh &mdash; Designed &amp; Deployed with ❤️ on GitHub</p>
+                <p class="footer-copyright">&copy; 2026 Pratiksha Ghosh. Designed &amp; deployed with care on GitHub.</p>
                 <p class="footer-credit">Built with HTML · CSS · JavaScript</p>
             </div>
         </div>
     </footer>
 
-    <!-- Core Javascript -->
-    <script src="index.js"></script>
 </body>
 </html>

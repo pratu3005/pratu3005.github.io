@@ -1,6 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
     // Initialize Lucide Icons
-    lucide.createIcons();
+    if (window.lucide) {
+        window.lucide.createIcons();
+    }
 
     // ==========================================================================
     // INITIALS LOADER & REVEALS
@@ -175,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
             let dy = mouseY - this.y;
             let distance = Math.sqrt(dx * dx + dy * dy);
             
-            if (distance < 120) {
+            if (distance > 0 && distance < 120) {
                 const force = (120 - distance) / 120;
                 this.x -= (dx / distance) * force * 3;
                 this.y -= (dy / distance) * force * 3;
@@ -247,7 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================================================
     const typingSpan = document.getElementById('typing-text');
     const professions = [
-        'Java Full Stack Developer',
+        'Full Stack Developer',
         'IT Executive @ Mindstix Foundation Trust',
         'M.Sc. IT Student & Lifelong Learner',
         'NSS Volunteer & Community Leader',
@@ -357,18 +359,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileToggle = document.querySelector('.mobile-nav-toggle');
     const navbar = document.querySelector('.navbar');
 
+    function closeMobileMenu() {
+        mobileToggle.classList.remove('active');
+        navbar.classList.remove('active');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+    }
+
     mobileToggle.addEventListener('click', () => {
-        mobileToggle.classList.toggle('active');
-        navbar.classList.toggle('active');
+        const isExpanded = mobileToggle.getAttribute('aria-expanded') === 'true';
+        mobileToggle.classList.toggle('active', !isExpanded);
+        navbar.classList.toggle('active', !isExpanded);
+        mobileToggle.setAttribute('aria-expanded', String(!isExpanded));
     });
 
-    // Close menu when clicking nav link
-    const navLinksAll = document.querySelectorAll('.nav-link');
-    navLinksAll.forEach(link => {
-        link.addEventListener('click', () => {
-            mobileToggle.classList.remove('active');
-            navbar.classList.remove('active');
-        });
+    navbar.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', closeMobileMenu);
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            closeMobileMenu();
+        }
     });
 
 
@@ -479,7 +490,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================================================
     // 3D TILT EFFECT
     // ==========================================================================
-    const tiltElements = document.querySelectorAll('.3d-tilt');
+    const tiltElements = document.querySelectorAll('[class~="3d-tilt"]');
     
     tiltElements.forEach(el => {
         el.addEventListener('mousemove', (e) => {
@@ -567,94 +578,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // ==========================================================================
-    // MOCK INTERACTIVE GITHUB CONTRIBUTION HEATMAP
-    // ==========================================================================
-    const heatmapGrid = document.getElementById('heatmap-grid');
-    
-    if (heatmapGrid) {
-        const totalWeeks = 53;
-        const totalDays = 7;
-        const totalCells = totalWeeks * totalDays;
-        
-        // Generate dates for the past 371 days leading up to today (July 12, 2026)
-        const endDate = new Date('2026-07-12');
-        const startDate = new Date();
-        startDate.setDate(endDate.getDate() - totalCells + 1);
-        
-        const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-        
-        let gridHTML = '';
-        
-        for (let col = 0; col < totalWeeks; col++) {
-            for (let row = 0; row < totalDays; row++) {
-                // Calculate date for this cell
-                const cellIndex = (col * totalDays) + row;
-                const cellDate = new Date(startDate);
-                cellDate.setDate(startDate.getDate() + cellIndex);
-                
-                // Formulate commitments (heavier on weekdays, light on weekends)
-                const isWeekend = cellDate.getDay() === 0 || cellDate.getDay() === 6;
-                let commits = 0;
-                
-                // Standard randomness factor
-                const rand = Math.random();
-                if (isWeekend) {
-                    commits = rand > 0.7 ? Math.floor(rand * 4) : 0;
-                } else {
-                    commits = rand > 0.2 ? Math.floor(rand * 8) + 1 : 0;
-                }
-                
-                // Level mapping (0 to 4 commits levels)
-                let level = 0;
-                if (commits > 0 && commits <= 2) level = 1;
-                else if (commits > 2 && commits <= 4) level = 2;
-                else if (commits > 4 && commits <= 6) level = 3;
-                else if (commits > 6) level = 4;
-                
-                const dateString = `${monthNames[cellDate.getMonth()]} ${cellDate.getDate()}, ${cellDate.getFullYear()}`;
-                const commitText = commits === 0 ? 'No commits' : `${commits} commit${commits > 1 ? 's' : ''}`;
-                const tooltipText = `${commitText} on ${dateString}`;
-                
-                gridHTML += `<div class="heatmap-cell level-${level}" data-tooltip="${tooltipText}"></div>`;
-            }
-        }
-        
-        heatmapGrid.innerHTML = gridHTML;
-    }
-
-
-    // ==========================================================================
-    // INTERACTIVE CONTACT FORM & POPUP SUCCESS STATE
+    // EMAIL CONTACT FORM
     // ==========================================================================
     const contactForm = document.getElementById('contact-form');
     const contactSuccess = document.getElementById('contact-success');
     const successCloseBtn = document.getElementById('success-close-btn');
 
-    if (contactForm) {
+    if (contactForm && contactSuccess) {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            
-            // Fetch inputs
-            const submitBtn = contactForm.querySelector('button[type="submit"]');
-            const originalBtnContent = submitBtn.innerHTML;
-            
-            // Mock submitting feedback
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = `<span>Sending...</span><i data-lucide="loader" class="animate-spin"></i>`;
-            lucide.createIcons();
-            
-            setTimeout(() => {
-                // Show Success Popup
-                contactSuccess.classList.add('active');
-                
-                // Reset Form elements
-                contactForm.reset();
-                
-                // Reset submit button state
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalBtnContent;
-                lucide.createIcons();
-            }, 1800);
+
+            const formData = new FormData(contactForm);
+            const subject = String(formData.get('subject')).trim();
+            const body = [
+                `Name: ${String(formData.get('name')).trim()}`,
+                `Email: ${String(formData.get('email')).trim()}`,
+                '',
+                String(formData.get('message')).trim()
+            ].join('\n');
+            const mailtoUrl = `mailto:pra3tughosh@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+            contactSuccess.classList.add('active');
+            window.location.href = mailtoUrl;
         });
     }
 
