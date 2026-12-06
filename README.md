@@ -8,7 +8,6 @@ Static portfolio site for Pratiksha Ghosh, built with HTML, CSS, and vanilla Jav
 - `assets/css/styles.css` — styles
 - `assets/js/main.js` — interactions
 - `.github/workflows/static.yml` — GitHub Pages deployment
-- `vercel.json` — Vercel static deployment configuration
 
 ## Contact form
 
